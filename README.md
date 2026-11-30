@@ -15,8 +15,8 @@ Requires OpenCode V2 (official plugin API 2.0.26), Node.js 22+ for setup/tests, 
 Git is needed to resolve identities inside checkouts unless the session directory itself has an Engram project configuration.
 
 ```sh
-git clone https://github.com/Thiago-P05/engram-memory.git
-cd engram-memory
+git clone https://github.com/Thiago-P05/opencode-engram-memory.git
+cd opencode-engram-memory
 npm ci --ignore-scripts --omit=optional
 npm test
 ```
@@ -48,4 +48,4 @@ No npm release is required. The official `@opencode/plugin` dependency replaces 
 
 `npm test` uses fake contexts/events, temporary filesystem fixtures and mocked HTTP; some identity tests invoke Git. No real Engram server or credentials are needed. Official package import/setup is tested; live OpenCode integration remains a separate manual check.
 
-MIT — [LICENSE](LICENSE). [Repository](https://github.com/Thiago-P05/engram-memory) · [V2 plugin API](https://opencode.ai/v2/docs/build/plugins).
+MIT — [LICENSE](LICENSE). [Repository](https://github.com/Thiago-P05/opencode-engram-memory) · [V2 plugin API](https://opencode.ai/v2/docs/build/plugins).
