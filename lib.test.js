@@ -61,10 +61,10 @@ async function git(directory, ...args) {
 
 test('15 configured identities override reported names without renaming', async (t) => {
   const root = await fixture(t)
-  const names = ['ai-aigrowth', 'full-chatgipiti', 'Future Cloud', 'Project_Name', 'Árbol', '東京',
+  const names = ['ai-aigrowth', 'full-chatgipiti', 'Future Cloud', 'Project_Name', 'Ãrbol', 'æ±äº¬',
     'name__kept', 'name--kept', 'CaseKept', 'a.b', 'A B C', 'uno', 'dos', 'tres', 'cuatro']
   for (const [index, name] of names.entries()) {
-    const directory = join(root, `Windows spaces ${index} ñ`)
+    const directory = join(root, `Windows spaces ${index} Ã±`)
     await mkdir(directory)
     await config(directory, name)
     assert.equal(await resolveProject({ directory, project: { name: 'WRONG' } }), name)
@@ -122,7 +122,7 @@ test('unconfigured repository container is ambiguous, not a project', async (t) 
 test('linked worktree uses shared config only when local checkout has none', async (t) => {
   const root = await fixture(t)
   const primary = join(root, 'primary')
-  const worktree = join(root, 'linked spaces ñ')
+  const worktree = join(root, 'linked spaces Ã±')
   await mkdir(primary)
   await git(primary, 'init', '--quiet')
   await git(primary, '-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid', 'commit', '--allow-empty', '-m', 'fixture')
@@ -136,7 +136,7 @@ test('linked worktree uses shared config only when local checkout has none', asy
 })
 
 test('configured labels validate structurally and trim without canonical renaming', () => {
-  assert.equal(configuredProjectName('  Mixed__Case -- ñ  '), 'Mixed__Case -- ñ')
+  assert.equal(configuredProjectName('  Mixed__Case -- Ã±  '), 'Mixed__Case -- Ã±')
   for (const value of [null, 1, '', 'a/b', 'a\\b', 'a\x7fb', 'a\nb']) {
     assert.throws(() => configuredProjectName(value), /Invalid/)
   }
@@ -144,7 +144,7 @@ test('configured labels validate structurally and trim without canonical renamin
 
 test('junction/symlink location resolves to the actual configured directory', async (t) => {
   const root = await fixture(t)
-  const actual = join(root, 'actual ñ spaces')
+  const actual = join(root, 'actual Ã± spaces')
   const alias = join(root, 'alias directory')
   await mkdir(actual)
   await config(actual, 'Canonical_Config')
@@ -165,10 +165,10 @@ test('engramBase falls back only for missing config and honors explicit host por
 
 test('private client config selects only port, refreshes changes and stays loopback', async (t) => {
   const root = await fixture(t)
-  const path = join(root, 'private client ñ.json')
-  await writeFile(path, JSON.stringify({ port: 17437, server_url: 'https://example.invalid', token: 'fixture-only-sentinel' }))
-  assert.equal(await engramBase({}, path), 'http://127.0.0.1:17437')
-  assert.equal(await engramBase({ ENGRAM_PORT: ' ' }, path), 'http://127.0.0.1:17437')
+  const path = join(root, 'private client Ã±.json')
+  await writeFile(path, JSON.stringify({ port: 8123, server_url: 'https://example.invalid', token: 'fixture-only-sentinel' }))
+  assert.equal(await engramBase({}, path), 'http://127.0.0.1:8123')
+  assert.equal(await engramBase({ ENGRAM_PORT: ' ' }, path), 'http://127.0.0.1:8123')
   assert.equal(await engramBase({ ENGRAM_PORT: ' 17438 ' }, path), 'http://127.0.0.1:17438')
   await writeFile(path, '{"port":"17439"}')
   assert.equal(await engramBase({}, path), 'http://127.0.0.1:17439')
@@ -177,7 +177,7 @@ test('private client config selects only port, refreshes changes and stays loopb
 test('invalid explicit ports fail closed rather than selecting another destination', async (t) => {
   const root = await fixture(t)
   const path = join(root, 'config.json')
-  await writeFile(path, '{"port":17437}')
+  await writeFile(path, '{"port":8123}')
   for (const port of ['0', '-1', '65536', '3.5', '1e3', '0x10', 'NaN', 'http://example.invalid', true, null]) {
     await assert.rejects(engramBase({ ENGRAM_PORT: port }, path), /Invalid local Engram client configuration/)
   }
@@ -194,7 +194,7 @@ test('malformed private config and invalid ports do not leak contents or silentl
     await writeFile(path, contents)
     await assert.rejects(engramBase({}, path), error => error.message === 'Invalid local Engram client configuration')
     // Overrides cannot bypass unreadable/malformed configuration.
-    await assert.rejects(engramBase({ ENGRAM_PORT: '17437' }, path), /Invalid local Engram client configuration/)
+    await assert.rejects(engramBase({ ENGRAM_PORT: '8123' }, path), /Invalid local Engram client configuration/)
   }
   await rm(path)
   await mkdir(path)
@@ -203,10 +203,10 @@ test('malformed private config and invalid ports do not leak contents or silentl
 
 test('remote capture pins one loopback tunnel port and rejects local overrides', async (t) => {
   const path = join(await fixture(t), 'remote.json')
-  const config = { mode: 'remote', port: 17437, remote_port: 7437 }
+  const config = { mode: 'remote', port: 8123, remote_port: 7437 }
   await writeFile(path, JSON.stringify(config))
-  for (const env of [{}, { ENGRAM_PORT: ' ' }, { ENGRAM_PORT: '17437' }]) {
-    assert.equal(await engramBase(env, path), 'http://127.0.0.1:17437')
+  for (const env of [{}, { ENGRAM_PORT: ' ' }, { ENGRAM_PORT: '8123' }]) {
+    assert.equal(await engramBase(env, path), 'http://127.0.0.1:8123')
   }
   for (const port of ['7437', '9001', '0', 'https://fixture-only-sentinel.invalid']) {
     await assert.rejects(engramBase({ ENGRAM_PORT: port }, path),
@@ -214,21 +214,21 @@ test('remote capture pins one loopback tunnel port and rejects local overrides',
   }
   for (const change of [{ port: 7437 }, { port: 0 }, { port: 'x' }]) {
     await writeFile(path, JSON.stringify({ ...config, ...change }))
-    await assert.rejects(engramBase({ ENGRAM_PORT: '17437' }, path),
+    await assert.rejects(engramBase({ ENGRAM_PORT: '8123' }, path),
       error => error.message === 'Invalid local Engram client configuration')
   }
 })
 
 test('remote tunnel failure does not request another port', async (t) => {
   const path = join(await fixture(t), 'remote.json')
-  await writeFile(path, JSON.stringify({ mode: 'remote', port: 17437, remote_port: 7437 }))
+  await writeFile(path, JSON.stringify({ mode: 'remote', port: 8123, remote_port: 7437 }))
   const calls = []
   const base = await engramBase({}, path)
   assert.equal(await request(base, '/prompts', { content: 'sanitized fixture' }, async url => {
     calls.push(url)
     throw new Error('offline')
   }), null)
-  assert.deepEqual(calls, ['http://127.0.0.1:17437/prompts'])
+  assert.deepEqual(calls, ['http://127.0.0.1:8123/prompts'])
 })
 
 test('promptCapture skips children, short text, and missing ids', () => {
