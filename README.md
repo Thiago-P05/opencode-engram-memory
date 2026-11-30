@@ -1,6 +1,8 @@
-# engram-memory
+# Engram memory (terminal)
 
-OpenCode V2 server plugin that automatically sends parent-session prompts and non-error `subagent` tool results to a local Engram HTTP server. **Enable only if you consent to storing that content.**
+OpenCode V2 **server** plugin for the terminal: it automatically sends parent-session prompts and non-error `subagent` tool results to a local Engram HTTP server. **Enable only if you consent to storing that content.**
+
+> This plugin only captures into Engram; it has no viewer. To read memories open [opencode-rune-engram-memory](https://github.com/Thiago-P05/opencode-rune-engram-memory) in the Rune app (read-only), or query Engram directly. Profiles live in [opencode-team-profiles](https://github.com/Thiago-P05/opencode-team-profiles).
 
 ## Screenshots
 

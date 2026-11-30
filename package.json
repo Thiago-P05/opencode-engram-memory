@@ -12,7 +12,7 @@
   },
   "description": "OpenCode V2 session capture for a local Engram server",
   "license": "MIT",
-  "repository": "github:Thiago-P05/engram-memory",
+  "repository": "github:Thiago-P05/opencode-engram-memory",
   "engines": { "node": ">=22" },
   "scripts": {
     "test": "node --test"
