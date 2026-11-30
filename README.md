@@ -10,6 +10,15 @@ OpenCode V2 **server** plugin for the terminal: it automatically sends parent-se
 
 ![Engram memory details](docs/images/engram-memory-2.png)
 
+## Repos in this family
+
+| Surface | Agent profiles | Memory (Engram) | Agent data |
+|---|---|---|---|
+| OpenCode Rune (app) | [opencode-rune-team-profiles](https://github.com/Thiago-P05/opencode-rune-team-profiles) | [opencode-rune-engram-memory](https://github.com/Thiago-P05/opencode-rune-engram-memory) | — |
+| OpenCode terminal (CLI/TUI) | [opencode-team-profiles](https://github.com/Thiago-P05/opencode-team-profiles) | [opencode-engram-memory](https://github.com/Thiago-P05/opencode-engram-memory) | [opencode-agent-definitions](https://github.com/Thiago-P05/opencode-agent-definitions) |
+
+Each plugin is independent: install only the one for the surface you use.
+
 ## Install
 
 Requires OpenCode V2 (official plugin API 2.0.26), Node.js 22+ for setup/tests, and a separately managed Engram server exposing `/sessions`, `/prompts`, and `/observations/passive` on loopback port 7437 (override with `ENGRAM_PORT`). This plugin neither installs nor starts Engram.
